@@ -15,6 +15,7 @@ const TAB = 0x09;
 const SPACE = 0x20;
 const OPEN_BRACE = 0x7b;
 const CLOSE_BRACE = 0x7d;
+const LF_BUFFER = Buffer.from([LF]);
 
 function isJsonWhitespace(byte) {
   return byte === SPACE || byte === TAB || byte === CR;
@@ -55,7 +56,7 @@ function main() {
     if (data[i] === LF) {
       const line = data.subarray(lineStart, i);
       if (isObjectLine(line)) {
-        kept.push(line, Buffer.from([LF]));
+        kept.push(line, LF_BUFFER);
       }
       lineStart = i + 1;
     }
@@ -65,7 +66,7 @@ function main() {
   if (lineStart < data.length) {
     const line = data.subarray(lineStart);
     if (isObjectLine(line)) {
-      kept.push(line, Buffer.from([LF]));
+      kept.push(line, LF_BUFFER);
     }
   }
 
